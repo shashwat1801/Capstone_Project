@@ -43,11 +43,9 @@ Potential applications include:
 ---
 # DATASET INFORMATION
 **Dataset Name**
-
 Road Accident Severity Dataset
 
 **Source**
-
 Kaggle – Road Accident Severity Dataset
 
 **Dataset Summary**
@@ -337,7 +335,6 @@ Through this project, the following concepts were implemented and explored:
 
 ---
 # Project by :
-
 **Shashwat**
 **Naman Rana**
 **Jaspreet Singh**

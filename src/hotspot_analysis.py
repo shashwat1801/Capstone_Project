@@ -11,8 +11,10 @@ PLOT_DIR.mkdir(parents=True, exist_ok=True)
 REPORT_DIR = BASE_DIR / "outputs" / "reports"
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
+
 # LOAD DATA
 df = pd.read_csv(DATA_PATH)
+
 
 # THEME
 sns.set_theme(style="whitegrid", context="talk")
@@ -21,6 +23,7 @@ plt.rcParams["savefig.dpi"] = 300
 plt.rcParams["axes.titleweight"] = "bold"
 plt.rcParams["axes.titlesize"] = 16
 plt.rcParams["axes.labelsize"] = 12
+
 
 # Colors
 BLUE = "#2563EB"
@@ -38,7 +41,9 @@ print("=" * 60)
 print("ROAD ACCIDENT HOTSPOT ANALYSIS")
 print("=" * 60)
 
+
 # PLOT GRAPHS
+
 
 # 1. ACCIDENT SEVERITY DISTRIBUTION
 plt.figure(figsize=(8, 5))
@@ -57,6 +62,7 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "severity_distribution.png", dpi=300)
 plt.close()
 
+
 # 2. TOP 10 ACCIDENT CAUSES
 top_causes = df["Cause_of_accident"].value_counts().head(10)
 plt.figure(figsize=(12, 6))
@@ -68,6 +74,7 @@ plt.grid(axis="x", alpha=0.3)
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "top_accident_causes.png", dpi=300)
 plt.close()
+
 
 # 3. WEATHER CONDITIONS
 weather_order = df["Weather_conditions"].value_counts().index
@@ -85,6 +92,7 @@ plt.title("Accidents by Weather Condition")
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "weather_conditions.png", dpi=300)
 plt.close()
+
 
 # 4. TIME OF DAY
 time_palette = {
@@ -107,6 +115,7 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "time_of_day.png", dpi=300)
 plt.close()
 
+
 # 5. DRIVER AGE
 age_order = df["Age_band_of_driver"].value_counts().index
 plt.figure(figsize=(10, 5))
@@ -122,6 +131,7 @@ plt.title("Accidents by Driver Age Group")
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "driver_age.png", dpi=300)
 plt.close()
+
 
 # 6. ROAD SURFACE
 surface_order = df["Road_surface_conditions"].value_counts().index
@@ -139,6 +149,7 @@ plt.title("Road Surface Conditions")
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "road_surface.png", dpi=300)
 plt.close()
+
 
 # 7. SEVERITY VS WEATHER
 plt.figure(figsize=(13, 6))
@@ -158,6 +169,7 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "severity_weather.png", dpi=300)
 plt.close()
 
+
 # 8. SEVERITY VS TIME OF DAY
 plt.figure(figsize=(9, 5))
 sns.countplot(
@@ -174,6 +186,7 @@ plt.ylabel("Accident Count")
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "severity_time.png", dpi=300)
 plt.close()
+
 
 # 9. ACCIDENT HOTSPOT HEATMAP
 heatmap_data = pd.crosstab(df["Time_of_Day"], df["Weather_conditions"])
@@ -206,6 +219,7 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "hotspot_heatmap.png", dpi=300)
 plt.close()
 
+
 # 13. AREA RISK SCORE
 risk = df.groupby("Area_accident_occurred").size().sort_values(ascending=False).head(10)
 plt.figure(figsize=(11, 6))
@@ -214,6 +228,7 @@ plt.title("Top 10 High-Risk Accident Areas", fontsize=18, fontweight="bold")
 plt.xlabel("Number of Accidents")
 plt.ylabel("Area")
 
+
 # Add labels
 for i, value in enumerate(risk.values):
     plt.text(value + 5, i, str(value), va="center")
@@ -221,6 +236,7 @@ plt.grid(axis="x", linestyle="--", alpha=0.4)
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "high_risk_areas.png", dpi=300)
 plt.close()
+
 
 # 14. AREA VS TIME HOTSPOT
 top_areas = df["Area_accident_occurred"].value_counts().head(10).index
@@ -245,6 +261,7 @@ plt.tight_layout()
 plt.savefig(PLOT_DIR / "area_time_heatmap.png", dpi=300)
 plt.close()
 
+
 # 12. AREA HOTSPOT HEATMAP
 
 # Select top 10 accident-prone areas
@@ -253,6 +270,7 @@ area_heatmap = pd.crosstab(
     df[df["Area_accident_occurred"].isin(top_areas)]["Area_accident_occurred"],
     df[df["Area_accident_occurred"].isin(top_areas)]["Accident_severity"],
 )
+
 
 # Reorder severity columns
 severity_order = ["Slight Injury", "Serious Injury", "Fatal injury"]
@@ -276,6 +294,7 @@ plt.ylabel("Area of Accident", fontweight="bold")
 plt.tight_layout()
 plt.savefig(PLOT_DIR / "area_hotspot_heatmap.png", dpi=300, bbox_inches="tight")
 plt.close()
+
 
 # 10. TOP ACCIDENT-PRONE AREAS
 top_locations = df["Area_accident_occurred"].value_counts().head(10)
@@ -336,17 +355,15 @@ summary.to_csv(REPORT_DIR / "hotspot_summary.csv", index=False)
 
 
 # HOTSPOT ANALYSIS
-print("\n" + "=" * 60)
 print("HOTSPOT ANALYSIS COMPLETED")
-print("=" * 60)
-print(f"\nDataset Size : {len(df):,} accidents")
-print("\nGenerated Charts:\n")
+print(f"\n Dataset Size : {len(df):,} accidents")
+print("\n Generated Charts:\n")
 
 
 for plot in sorted(PLOT_DIR.glob("*.png")):
     print(f"✓ {plot.name}")
 
 
-print("\nSummary Report Saved:")
-print("✓ hotspot_summary.csv")
-print("\nAnalysis Completed Successfully!")
+print("\n Summary Report Saved : ")
+print(" outputs/reports/hotspot_summary.csv")
+print("\n Analysis Completed Successfully!")

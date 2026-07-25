@@ -22,7 +22,7 @@ def load_dataset():
     return df
 
 
-# Preprocessing
+# Data Preprocessing
 def preprocess_data(df):
     print("\nEncoding categorical columns...\n")
 
@@ -69,7 +69,7 @@ def preprocess_data(df):
     )
 
 
-# Main
+# Main (Loading Dataset and Preprocessing)
 if __name__ == "__main__":
     df = load_dataset()
     preprocess_data(df)

@@ -9,19 +9,23 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_DIR = BASE_DIR / "models"
 MODEL_DIR.mkdir(exist_ok=True)
 
+
 # Load Data
 df = load_dataset()
 X_train, X_test, y_train, y_test, feature_encoders, target_encoder = preprocess_data(df)
 
-# Model
+
+# Model Training
 print("\nTraining Random Forest...\n")
 model = RandomForestClassifier(
     n_estimators=300, random_state=42, class_weight="balanced", n_jobs=-1
 )
 model.fit(X_train, y_train)
 
+
 # Prediction
 y_pred = model.predict(X_test)
+
 
 # Metrics
 accuracy = accuracy_score(y_test, y_pred)
@@ -37,6 +41,7 @@ print(f"Accuracy : {accuracy:.4f}")
 print(f"Precision: {precision:.4f}")
 print(f"Recall   : {recall:.4f}")
 print(f"F1 Score : {f1:.4f}")
+
 
 # Save Model
 joblib.dump(model, MODEL_DIR / "random_forest.pkl")
