@@ -253,7 +253,7 @@ Road_Accident_Severity_Analyzer/
 Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone <https://github.com/shashwat1801/Capstone_Project.git>
 ```
 
 ### Step 2
